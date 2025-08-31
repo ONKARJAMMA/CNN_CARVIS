@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CarVis Assistant</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f2f5;
+        }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background-color: #1e1e2f;
+            color: white;
+            font-size: 28px;
+        }
+        .container {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            padding: 50px 30px;
+            flex-wrap: wrap;
+        }
+        .section {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            width: 400px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            margin-top: 0;
+            font-size: 22px;
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .btn {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-drowsy {
+            background-color: #007BFF;
+            color: white;
+        }
+        .btn-drowsy:hover {
+            background-color: #0064d0;
+        }
+        .btn-upload {
+            background-color: #28a745;
+            color: white;
+            margin-top: 10px;
+        }
+        .btn-upload:hover {
+            background-color: #218838;
+        }
+        form input[type="file"] {
+            margin-top: 15px;
+            
+
+            
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        CarVis Car Assistant
+    </header>
+
+    <div class="container">
+        <!-- Drowsiness Section -->
+        <div class="section">
+            <h2>👁️ Driver's Drowsiness Detection</h2>
+            <p>This module monitors driver alertness through eye blink patterns.</p>
+    
+            <!-- Start Camera Button -->
+            <button id="startBtn" class="btn btn-drowsy" onclick="startCamera()">
+                <i class="fas fa-video"></i> Start Camera
+            </button>
+    
+            <!-- Live video feed (initially hidden) -->
+            <img id="cameraFeed" src="" class="preview-img"
+        </div>
+    </div>
+    
+    <!-- JavaScript -->
+    <script>
+        function startCamera() {
+            // Show the camera feed
+            const feed = document.getElementById("cameraFeed");
+            feed.src = "/video_feed";
+            feed.style.display = "block";
+    
+            // Hide the start button
+            document.getElementById("startBtn").style.display = "none";
+        }
+    </script>
+    
+    
+        
+        <!-- Traffic Sign Recognition Section -->
+        <div class="section">
+            <h2>🚦 Traffic Signs Recognition</h2>
+            <p>Upload an image of a traffic signs to identify and classify it.</p>
+            <form action="/predict" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" accept="image/*" required><br>
+                <button type="submit" class="btn btn-upload"><i class="fas fa-upload"></i> Upload & Predict</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

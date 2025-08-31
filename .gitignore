@@ -1,0 +1,22 @@
+# Ignore datasets and models
+myData/
+model*.h5
+models/
+uploads/
+SYSTEM IMAGES/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual env
+venv/
+env/
+.venv/
+
+# Logs
+*.log
+
+# OS-specific
+Thumbs.db
+.DS_Store
